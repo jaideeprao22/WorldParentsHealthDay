@@ -470,3 +470,74 @@ input[type=checkbox] { width: 1.45rem; height: 1.45rem; min-height: 0; margin: .
   .sheet .credit { margin: 8pt 0 0; font-size: 9.5pt; }
   tr { break-inside: avoid; }
 }
+
+/* Country totals and the two annual actions */
+.lede { font-size: clamp(1.15rem,1.7vw,1.4rem); line-height: 1.48; letter-spacing: -.015em; max-width: 48ch; margin-top: 1.35rem; }
+.count-band { color: #fff; background: #104e42; }
+.count-band h2,.count-band .kicker { color: #fff; }
+.count-band .kicker { color: #ffbf96; }
+.count-band .kicker .icon { width: 1.35rem; height: 1.35rem; }
+.count-grid {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start; gap: clamp(1.6rem,5.6vw,6rem);
+}
+.count-band .count-grid { align-items: center; }
+.count-band .count-grid p:not(.kicker) { max-width: 41ch; color: #eff8ee; margin-top: 1rem; }
+.count-band .count-grid .button { background: var(--cream); color: var(--pine-dark); margin-top: 1.7rem; gap: 1.1rem; }
+.count-band .count-grid .button:hover { background: #fff; }
+.count .count-grid { margin-top: 2.7rem; }
+.form-panel { background: var(--paper); padding: clamp(1.55rem,3.4vw,3.1rem); border-radius: 1.6rem; }
+.form-panel h2,.tally-area h2 { font-size: clamp(1.7rem,2.7vw,2.35rem); letter-spacing: -.038em; }
+.form-panel p,.tally-area > p { margin-top: 1rem; }
+.form-panel form { margin-top: 1.4rem; }
+.form-panel .button { width: 100%; margin-top: .65rem; border-radius: 1.7rem; }
+.form-panel label { margin-top: 1.2rem; }
+.form-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; left: -9999px; clip-path: inset(50%); }
+.tally { border: 1px solid var(--rule); border-radius: 1.6rem; padding: clamp(1.45rem,2.5vw,2.3rem); }
+.tally .year-label { font-size: 1.04rem; font-weight: 630; margin-top: 0 !important; }
+.count-band .tally { border-color: #adc5b866; background: #ffffff0d; }
+.numbers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem; margin: 1.55rem 0 0; }
+.numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .6rem; }
+.numbers dt { font-size: 1rem; line-height: 1.3; font-weight: 540; max-width: 13ch; }
+.numbers dd { font-size: clamp(2.2rem,3.85vw,3.75rem); letter-spacing: -.055em; line-height: 1; margin: 0; font-weight: 550; font-variant-numeric: tabular-nums; }
+.tally .first-count { font-weight: 660; margin-top: 1.35rem; }
+.tally-area:only-child { grid-column: 1/-1; max-width: 47rem; }
+.unavailable { display: flex; align-items: center; gap: .9rem; font-weight: 600; }
+.unavailable .icon { width: 1.7rem; height: 1.7rem; }
+.unavailable p { margin: 0 !important; }
+.country-rows,.previous-year { margin-top: 1.5rem; border-bottom: 0 !important; }
+.count-band details { border-color: #ffffff45; }
+.country-rows summary,.previous-year summary { font-size: 1.05rem; padding-bottom: .3rem; }
+.previous-year[open] > summary { padding-bottom: 1.2rem; }
+.count-band summary .icon { color: white; }
+.country-rows table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 1rem; }
+.country-rows th { font-weight: 610; }
+.country-rows th,.country-rows td { text-align: right; padding: .55rem .3rem; border-top: 1px solid #8cae9b70; line-height: 1.38; }
+.country-rows th:first-child { text-align: left; width: 44%; }
+@container site (max-width: 55rem) {
+  .count-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .count-band .tally { margin-top: .4rem; }
+  .count .count-grid { margin-top: 1.8rem; }
+  .tally,.form-panel { padding: 1.35rem; border-radius: 1.2rem; }
+}
+@container site (max-width: 29rem) {
+  .numbers { grid-template-columns: 1fr; gap: .85rem; }
+  .numbers > div { flex-direction: row-reverse; align-items: center; gap: 1rem; }
+  .numbers dt { max-width: none; }
+  .numbers dd { font-size: 1.8rem; min-width: 1.65rem; }
+  .country-rows table { font-size: .95rem; }
+  .country-rows th:first-child { width: auto; }
+}
+.tick { display: flex; gap: .8rem; align-items: flex-start; cursor: pointer; min-height: 2.75rem; }
+.admin .inner { max-width: 65rem; }
+.admin-section { border-top: 1px solid var(--rule); margin-top: 2.8rem; padding-top: 2rem; }
+.admin-section h2 { font-size: clamp(1.8rem,3.2vw,2.65rem); }
+.admin-section > p,.admin-section > form,.admin-section > .tally { margin-top: 1rem; }
+.admin-section form .button { margin-top: 1rem; }
+.entry-table { margin-block: 1.5rem; }
+.entry { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between; align-items: start; padding: 1.2rem 0; border-bottom: 1px solid var(--rule); }
+.remove { border: 0 !important; }
+.remove summary { color: var(--red); font-size: 1rem; padding: .7rem; }
+.remove summary .icon { color: var(--red); }
+.remove[open] { background: #fff6f2; padding: .6rem 1rem; border-radius: 1rem; }
+.remove label { font-size: 1rem; min-height: 0; }

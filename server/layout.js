@@ -108,7 +108,7 @@ export function page(ctx, { name, content, kind = '', js = [], description = lin
   <title>${escape(pageTitle)}</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=1">
+  <link rel="stylesheet" href="/assets/site.css?v=2">
   ${sheet ? `<link rel="stylesheet" href="/assets/${sheet}.css?v=1">` : ''}
   ${noindex ? '<meta name="robots" content="noindex, nofollow, noarchive">' : `
   <link rel="canonical" href="${escape(canonical)}">

@@ -9,9 +9,11 @@ const host = process.env.HOST || '0.0.0.0';
 const types = { css: 'text/css', webp: 'image/webp', svg: 'image/svg+xml', woff2: 'font/woff2', jpg: 'image/jpeg', txt: 'text/plain' };
 
 // Only used by this local server. Vercel imports api/index.js directly.
+const previewOffset = Math.max(0, LAUNCH - Date.now());
 const handler = createApp(preview ? {
-  clock: () => Math.max(Date.now(), LAUNCH),
+  clock: () => Date.now() + previewOffset,
   env: { SITE_URL: process.env.SITE_URL },
+  query: (await (await import('./temporary-db.js')).temporaryDatabase()).send,
 } : {});
 createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;

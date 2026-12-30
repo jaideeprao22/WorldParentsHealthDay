@@ -1,4 +1,8 @@
 import { LAUNCH, season } from './time.js';
+import { database, postbase } from './database.js';
+import { adminChange, dashboard, exportData, noDatabase } from './admin.js';
+import { countPage, homeCount, later, recordVisit, totalPanel } from './count.js';
+import { reserve } from './forms.js';
 import { home, privacy } from './home.js';
 import { check } from './check.js';
 import { adminPage, escape, launchPage, loginPage, page } from './layout.js';
@@ -20,10 +24,12 @@ function pathOf(req) {
   return path.replace(/\/+$/, '') || '/';
 }
 
-export function createApp({ env = process.env, clock = Date.now } = {}) {
+export function createApp({ env = process.env, clock = Date.now, query = postbase(env) } = {}) {
   const site = origin(env.SITE_URL);
   const password = env.ADMIN_PASSWORD || '';
   const allow = makeLimiter();
+  const db = database(query);
+  const secret = env.POSTBASE_SERVICE_KEY?.trim() || password || randomId();
 
   return async function app(req, res) {
     const now = clock();
@@ -31,7 +37,10 @@ export function createApp({ env = process.env, clock = Date.now } = {}) {
     const path = pathOf(req);
     const early = now < LAUNCH;
     const admin = authenticated(req, password, now);
-    const ctx = { path, now, nonce, site, early, admin, season: season(now) };
+    const ctx = {
+      path, params: new URL(req.url, site).searchParams, now, nonce, site, early, admin,
+      season: season(now), count: true,
+    };
     const management = path === '/admin' || path.startsWith('/admin/');
     const reading = req.method === 'GET' || req.method === 'HEAD';
     headers(res, nonce, path === '/check');
@@ -56,7 +65,7 @@ export function createApp({ env = process.env, clock = Date.now } = {}) {
       }
       if (path === '/sitemap.xml') {
         if (early) return fail('', 404);
-        const paths = ['/', '/check', '/privacy'];
+        const paths = ['/', '/check', '/count', '/privacy'];
         return send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(p => '<url><loc>' + escape(site + p) + '</loc></url>').join('')}</urlset>`, 200, 'application/xml');
       }
       if (!reading) {
@@ -65,7 +74,9 @@ export function createApp({ env = process.env, clock = Date.now } = {}) {
         if (path === '/admin/login') {
           if (!password) return send(loginPage(ctx, false), 503);
           const key = throttleKey(req, password, 'login');
-          if (!allow(key, now, 6, 15 * 60000)) {
+          const allowed = allow(key, now, 6, 15 * 60000) && (!db ||
+            await reserve(db, secret, 'login', key, now, 6, 900).catch(() => true));
+          if (!allowed) {
             res.setHeader('Retry-After', '900');
             return send(loginPage(ctx, true, 'Too many attempts. Please wait 15 minutes.'), 429);
           }
@@ -78,17 +89,51 @@ export function createApp({ env = process.env, clock = Date.now } = {}) {
           setCookie(res, ADMIN_COOKIE, '', 0);
           return redirect('/admin');
         }
+        if (management) {
+          if (!admin) return fail('Sign in first.', 401);
+          if (!db) return send(adminPage(ctx, noDatabase()), 503);
+          return redirect(await adminChange(path, await readFields(req), db));
+        }
+        if (early && !admin) return fail('Page unavailable.', 404);
+        if (path === '/count') {
+          if (!db) return send(await countPage(req, res, ctx, db, secret), 503);
+          try {
+            const key = throttleKey(req, secret, 'count');
+            if (!allow(key, now, 60, 15 * 60000))
+              throw new HttpError(429, 'Too many attempts. Please wait 15 minutes.');
+            const saved = await recordVisit(req, ctx, db, secret, await readFields(req));
+            return send(await countPage(req, res, ctx, db, secret, { saved }));
+          } catch (err) {
+            const known = err instanceof HttpError;
+            const error = known ? err.message : later;
+            return send(await countPage(req, res, ctx, db, secret, { error }), known ? err.status : 503);
+          }
+        }
         return fail('Page unavailable.', 404);
       }
 
       if (management) {
         if (!admin) return send(loginPage(ctx, Boolean(password)));
-        return send(adminPage(ctx));
+        if (path === '/admin/export.csv') {
+          if (!db) return fail(later, 503);
+          if (req.method === 'HEAD') return send('', 200, 'text/csv');
+          return await exportData(res, db);
+        }
+        if (path !== '/admin') return fail('Page unavailable.', 404);
+        const totals = db ? totalPanel(ctx, await db.totals().catch(() => null)) : '';
+        const body = await dashboard(ctx, db, { totals }).catch(() => noDatabase());
+        return send(adminPage(ctx, body));
       }
       if (early && !admin) return send(launchPage(ctx, LAUNCH - now));
 
       switch (path) {
-        case '/': return send(home(ctx));
+        case '/': {
+          const [totals, live] = db ? await Promise.all([
+            db.totals().catch(() => null), db.live().catch(() => false),
+          ]) : [null, false];
+          return send(home(ctx, { totals: homeCount(ctx, totals), live }));
+        }
+        case '/count': return send(await countPage(req, res, ctx, db, secret));
         case '/check': return send(check(ctx));
         case '/privacy': return send(privacy(ctx));
         case '/index.html':
@@ -99,6 +144,7 @@ export function createApp({ env = process.env, clock = Date.now } = {}) {
           return send(page(ctx, { name: 'Page not found', privatePage: true, content: '<main class="wrap inner" id="main"><h1>Page not found</h1><a href="/">Return home</a></main>' }), 404);
       }
     } catch (error) {
+      if (res.headersSent) return res.destroy();
       if (error instanceof HttpError) return fail(error.message, error.status);
       // Keep the request, credentials and raw service errors out of platform logs.
       return fail('Please try again later', 503);

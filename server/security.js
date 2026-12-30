@@ -12,8 +12,8 @@ export function cookie(req, name) {
   return pair?.slice(name.length + 1) || '';
 }
 
-export function setCookie(res, name, value, seconds) {
-  const item = `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${seconds}`;
+export function setCookie(res, name, value, seconds, sameSite = 'Strict') {
+  const item = `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=${sameSite}; Max-Age=${seconds}`;
   res.appendHeader('Set-Cookie', item);
 }
 
@@ -68,7 +68,7 @@ export function headers(res, nonce, isCheck) {
   res.setHeader('Vercel-CDN-Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Referrer-Policy', isCheck ? 'no-referrer' : 'same-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()');
   res.setHeader('Content-Security-Policy', [
     "default-src 'none'", "base-uri 'none'", "frame-ancestors 'none'", "object-src 'none'",
@@ -96,6 +96,18 @@ export async function readFields(req) {
     if (length > 8192) throw new HttpError(413, 'The form is too large.');
     chunks.push(chunk);
   }
-  const fields = Object.fromEntries(new URLSearchParams(Buffer.concat(chunks).toString('utf8')));
-  return fields;
+  // Some Node hosts have already parsed a form before the handler receives it.
+  if (!length && req.body) {
+    const parsed = req.body;
+    if (typeof parsed === 'object' && !Buffer.isBuffer(parsed)) {
+      const entries = Object.entries(parsed);
+      if (!entries.every(([, value]) => typeof value === 'string'))
+        throw new HttpError(400, 'Check the form fields.');
+      if (Buffer.byteLength(JSON.stringify(parsed)) > 8192) throw new HttpError(413, 'The form is too large.');
+      return Object.fromEntries(entries);
+    }
+    if (Buffer.byteLength(parsed) > 8192) throw new HttpError(413, 'The form is too large.');
+    return Object.fromEntries(new URLSearchParams(String(parsed)));
+  }
+  return Object.fromEntries(new URLSearchParams(Buffer.concat(chunks).toString('utf8')));
 }

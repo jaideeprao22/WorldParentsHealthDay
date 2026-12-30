@@ -27,3 +27,13 @@ The optional `SITE_URL` is the public HTTPS origin used by the sitemap, sharing 
 The guided check runs entirely in the open page. Its browser policy blocks network connections and form submissions. The summary, clipboard, medicine list, print layouts and calendar are created on the device. Closing or reloading the page clears the check. The WhatsApp action asks for confirmation and uses the device share sheet or a manual paste. It never builds a URL containing medical details.
 
 See [LICENSE](LICENSE) for text attribution and group ownership.
+
+## World count
+
+Run [database.sql](database.sql) in the SQL Editor for a dedicated project on [Postbase](https://db.clinoble.com/). In Vercel, add `POSTBASE_PROJECT_ID` and `POSTBASE_SERVICE_KEY` to Production from that project's API Keys screen. Use the service key. Do not publish the anonymous key. Redeploy after editing environment settings.
+
+The server calls the Postbase query API directly. It never passes an arbitrary query from a browser to the database. A database uniqueness constraint prevents a browser from adding the same action twice per campaign. A visitor can still use another browser or clear their cookies. Totals are self-reported.
+
+The period from 31 December through 31 January is one campaign. The January follow-up is counted separately. The declaration link is off until the owner turns it on at `/admin`. Use the CSV download there to export application records without private visitor codes or rate-limit buckets.
+
+The local preview runs the SQL in a temporary, empty PostgreSQL instance. Stopping or restarting the preview discards its records.
