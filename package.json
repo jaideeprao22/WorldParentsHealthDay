@@ -1,0 +1,21 @@
+{
+  "name": "world-parents-health-day",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "dev": "node scripts/serve.js",
+    "test": "node --test test/*.test.js",
+    "test:browser": "playwright test",
+    "card": "node scripts/share.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "ical.js": "^2.2.1"
+  }
+}

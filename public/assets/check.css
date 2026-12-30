@@ -1,0 +1,124 @@
+.check { background: var(--paper); min-height: 100svh; }
+.check-top { position: sticky; top: 0; z-index: 2; background: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5.9rem; }
+.urgent-trigger {
+  background: #fff3e9; border: 1px solid #ca8771; color: var(--red);
+  min-height: 3.2rem; padding: .72rem 1.1rem; border-radius: 2.8rem;
+  display: flex; align-items: center; gap: .5rem; font-size: 1rem; line-height: 1.2; font-weight: 660;
+}
+.urgent-trigger:hover { background: #ffe5d3; }
+.check-main { max-width: 49rem; padding-bottom: 4rem; }
+.check-notice,.check-notice p { display: flex; align-items: center; gap: .65rem; }
+.check-notice { justify-content: space-between; padding: 0 .16rem; margin-bottom: .9rem; }
+.check-notice p { font-size: 1rem; line-height: 1.35; }
+.check-notice .text-button { flex-shrink: 0; }
+.check-screen { background: #fff; border: 1px solid #d8dfd3; border-radius: 1.6rem; padding: clamp(1.5rem,3.7vw,3.2rem); }
+.check h1 { font-size: clamp(2.15rem,3.35vw,2.95rem); line-height: 1.09; letter-spacing: -.047em; margin-bottom: 1rem; }
+.check-screen h2:not(.urgent h2) { font-size: 1.55rem; letter-spacing: -.036em; margin: 2rem 0 1rem; }
+.first .urgent { padding: 1.4rem 1.55rem; margin: 1.55rem 0; font-size: 1.06rem; line-height: 1.4; }
+.check .urgent h2 { font-size: 1.46rem; }
+.check .urgent p { margin-top: .7rem; }
+.check .urgent ul { gap: .35rem; }
+.check .urgent a { display: inline-block; }
+.check .kicker { font-size: .92rem; letter-spacing: .095em; }
+.check .actions { margin-top: 1.4rem; }
+.check dialog { width: min(calc(100% - 2rem),41rem); }
+.check dialog .urgent { font-size: 1.07rem; padding: 1.2rem; }
+.progress-label { display: flex; align-items: center; justify-content: space-between; margin-top: -.7rem; }
+#position { font-size: 1.025rem; font-weight: 600; }
+progress { background: #e5ecdf; height: .43rem; width: 100%; margin: .65rem 0 2rem; display: block; border: none; border-radius: 1rem; appearance: none; overflow: hidden; }
+progress::-moz-progress-bar { background: var(--pine); border-radius: 1rem; }
+progress::-webkit-progress-bar { background: #e5ecdf; }
+progress::-webkit-progress-value { background: var(--pine); border-radius: 1rem; }
+.question h1 { font-size: clamp(1.95rem,3vw,2.7rem); text-wrap: pretty; }
+.question .advice { font-size: 1.19rem; line-height: 1.52; max-width: 57ch; }
+.question [data-medicines] { margin-top: 1rem; }
+.question label { margin-top: 1.55rem; }
+.question textarea { margin-bottom: 1.6rem; }
+.answers { display: grid; grid-template-columns: .9fr 1.32fr .8fr; gap: .8rem; }
+.answers .button { padding-inline: .85rem; }
+.answers [aria-pressed=true] { box-shadow: 0 0 0 3px #fff,0 0 0 5px #186555; }
+#return-summary { margin-top: 1.25rem; }
+.plan { margin: 1.45rem 0; background: #f0f5eb; border-radius: 1.15rem; padding: 1.5rem; }
+.plan textarea { margin-bottom: 0; }
+.due-list { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; padding: 0; }
+.due-list li { border-radius: .6rem; color: #743916; background: #ffe7cf; padding: .48rem .8rem; font-weight: 600; }
+#review { margin-bottom: 1.35rem; }
+#review > div { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; border-top: 1px solid var(--rule); padding: .65rem 0; }
+#review > div > div { min-width: 0; }
+#review strong,#review span { display: inline-block; margin: .3rem 1rem .3rem 0; }
+#review span { color: var(--muted); font-size: 1.04rem; }
+#review p { white-space: pre-wrap; overflow-wrap: anywhere; }
+#review .text-button { flex: none; padding-inline: .5rem; }
+.summary-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; margin-top: 1.5rem; }
+.summary-actions .button { padding-inline: .85rem; }
+.calendar-help { margin-top: 1.5rem; }
+.calendar-help p { margin-bottom: 1.1rem; }
+.calendar-help summary { font-size: 1.1rem; }
+#medicines h1 { margin-top: 1.1rem; }
+.med-warning { margin-top: .75rem; color: var(--ink); }
+.med-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; padding: 1.25rem; min-width: 0; margin: 1.55rem 0 1rem; border-radius: 1.2rem; border: 1px solid var(--rule); }
+.med-row legend { font-size: 1.22rem; padding-inline: .45rem; }
+.med-row input { margin-bottom: 0; }
+.med-row .text-button { text-align: left; justify-self: start; color: var(--red); }
+@media (max-width: 40rem) {
+  .check-top { min-height: 4.95rem; flex-wrap: wrap; gap: .55rem; padding-block: .55rem; }
+  .check-top .brand { font-size: 1.01rem; }
+  .check-top .brand img { width: 2.15rem; }
+  .urgent-trigger { font-size: .94rem; min-height: 2.8rem; padding: .62rem .85rem; gap: .38rem; }
+  .check-main { width: calc(100% - 1.35rem); }
+  .check-notice { align-items: flex-start; flex-direction: column; gap: .05rem; margin: .35rem .68rem .8rem; }
+  .check-notice p { align-items: flex-start; }
+  .check-notice p .icon { margin-top: .1rem; }
+  .check-notice .text-button { margin: -.12rem 0 -.45rem 1.9rem; }
+  .check-screen { border-radius: 1.15rem; padding: 1.5rem 1.16rem; }
+  .check .urgent { padding: 1rem; font-size: 1.06rem; }
+  .check .urgent h2 { font-size: 1.29rem; }
+  .check .actions .button { width: 100%; }
+  .check h1 { font-size: 2rem; }
+  .question h1 { font-size: 1.78rem; }
+  .question .advice { font-size: 1.08rem; }
+  .question label { margin-top: 1rem; }
+  .question textarea { margin-bottom: 1.2rem; min-height: 3.1rem; height: 3.1rem; }
+  progress { margin: .5rem 0 1.45rem; }
+  .question textarea { field-sizing: content; height: auto; max-height: 8rem; }
+  .answers { grid-template-columns: .8fr 1.2fr; gap: .75rem; }
+  .answers button:last-child { grid-column: 1 / -1; }
+  .answers .button { min-height: 3.25rem; font-size: 1.035rem; padding-inline: .55rem; gap: .35rem; }
+  .med-row,.summary-actions { grid-template-columns: 1fr; }
+  .med-row,.plan { padding: .95rem; }
+  #review span { display: block; margin: 0 0 .25rem; }
+  .check dialog .urgent { padding: .95rem; }
+  .check dialog { padding: 1rem; }
+}
+@media (max-width: 22.5rem) {
+  .urgent-trigger { padding-inline: .6rem; }
+  .urgent-trigger span { max-width: 5.5rem; }
+  .check h1 { font-size: 1.75rem; }
+}
+@media screen and (max-height: 30rem) {
+  .check-top { position: static; }
+}
+@media screen and (min-height: 30.01rem) {
+  html:has(.check) { scroll-padding-top: 6rem; }
+}
+@media print {
+  .check .check-top,.check .check-notice,.check #medicines,.check #summary,.check .actions,.check .answers,
+  .check .progress-label,.check progress,.check button,.check .print-only { display: none !important; }
+  .check { min-height: 0; background: white; font-size: 11pt; }
+  .check .check-main,.check .check-screen { margin: 0; padding: 0; border: none; width: 100%; }
+  .check[data-screen="summary"] .summary-paper,.check[data-screen="medicines"] .meds-paper { display: block !important; }
+  .check .print-only h1 { font-size: 22pt; margin: 6pt 0 10pt; }
+  .check .print-only h2 { font-size: 14pt; letter-spacing: -.02em; }
+  .check .print-only p { margin-bottom: 6pt; line-height: 1.3; overflow-wrap: anywhere; }
+  .check table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 12pt 0; }
+  .check th,.check td { vertical-align: top; line-height: 1.28; font-size: 11pt; text-align: left; border: .7pt solid #666; padding: 6pt; overflow-wrap: anywhere; }
+  .check th { font-size: 11pt; }
+  .summary-paper th:first-child { width: 19%; }
+  .summary-paper.compact td { font-size: 10pt; line-height: 1.16; padding: 4pt; }
+  .summary-paper.compact p { font-size: 10pt; margin-bottom: 4pt; }
+  .summary-paper.compact table { margin-block: 8pt; }
+  .summary-paper th:nth-child(2) { width: 19%; }
+  .meds-paper td { height: 30pt; }
+  .doctor-space { break-inside: avoid; margin-top: 18pt; }
+  .doctor-space div { height: 27pt; border-bottom: .55pt solid #777; }
+}
