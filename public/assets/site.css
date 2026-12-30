@@ -125,8 +125,9 @@ body:not(.home) .share-trigger { border-color: var(--rule); }
   margin: 1.45rem 0 1.6rem;
 }
 .drawn-heart { margin-left: .15em; width: .79em; height: .76em; overflow: visible; display: inline-block; color: var(--coral); transform: rotate(9deg); vertical-align: .03em; }
-.eyebrow,.kicker { display: flex; align-items: center; color: var(--pine); font-size: .91rem; letter-spacing: .105em; font-weight: 720; line-height: 1.45; gap: .7rem; text-transform: uppercase; }
-.eyebrow b { margin-inline: .18rem; }
+.eyebrow,.kicker { display: flex; align-items: center; color: var(--pine); font-weight: 720; line-height: 1.45; gap: .7rem; }
+.kicker { font-size: .91rem; letter-spacing: .105em; text-transform: uppercase; }
+.eyebrow { font-size: clamp(1.04rem,1.3vw,1.3rem); text-wrap: balance; }
 .eyebrow .icon { width: 1.35rem; height: 1.35rem; }
 .tagline { font-size: clamp(1.45rem,2.03vw,2rem); line-height: 1.32; font-weight: 450; max-width: 18em; letter-spacing: -.029em; color: #2c4b41; text-wrap: balance; }
 .hero .actions { margin-top: 2.1rem; }
@@ -314,7 +315,7 @@ input[type=checkbox] { width: 1.45rem; height: 1.45rem; min-height: 0; margin: .
   .hero:before { display: none; }
   .hero h1 { font-size: clamp(2.9rem,12vw,4.9rem); margin: 1.05rem 0; line-height: 1.01; }
   .tagline { font-size: clamp(1.24rem,4.85vw,1.55rem); max-width: 18em; }
-  .eyebrow { font-size: .8rem; gap: .5rem; }
+  .eyebrow { font-size: 1rem; gap: .5rem; }
   .eyebrow .icon { width: 1.14rem; height: 1.14rem; }
   .hero .actions { margin-top: 1.55rem; gap: .75rem; }
   .hero .actions .button { min-height: 3.35rem; font-size: 1rem; padding-inline: 1.35rem; gap: .6rem; }
@@ -435,7 +436,6 @@ input[type=checkbox] { width: 1.45rem; height: 1.45rem; min-height: 0; margin: .
   .brand { max-width: 100%; }
   .brand img { width: min(22vw,2.6rem); }
   .hero h1,.launch .hero h1 { font-size: min(2.7rem,17.8vw); }
-  .hero .eyebrow { letter-spacing: .06em; }
   .steps li { flex-direction: column; }
   .drawn-heart,.topic-number,.privacy-note .icon,.compact-materials .icon:first-child { display: none; }
   .topic-body { padding-inline: 0; }

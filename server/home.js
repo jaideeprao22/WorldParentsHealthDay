@@ -21,7 +21,7 @@ export function home(ctx, { totals = '', groups = '', live = false } = {}) {
         ${portrait()}
         <div class="wrap hero-inner">
           <div class="hero-copy">
-            <p class="eyebrow">${icon('calendar')}<span>31 December <b aria-hidden="true">·</b> Every year</span></p>
+            <p class="eyebrow">${icon('calendar')}<span>Celebrated every year on 31 Dec</span></p>
             <h1 id="hero-title" aria-label="${title}">${heroWords}<svg class="drawn-heart" aria-hidden="true" viewBox="0 0 91 85" fill="none"><path d="M37 74C21 57 3 38 7 20 11 1 34 3 41 30 49 9 69 1 78 11 93 28 59 58 33 78M35 75q17-12 29-28" stroke="currentColor" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
             <p class="tagline">${line.replace(', ', ', <br>')}</p>
             <div class="actions">${start}${printButton()}</div>

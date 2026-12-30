@@ -20,6 +20,7 @@ test('India midnight gates every page, robots and the sitemap without a rebuild'
   const home = await site.get('/');
   assert.equal(home.headers.get('x-robots-tag'), null);
   const body = await home.text();
+  assert.match(body, /Celebrated every year on 31 Dec</);
   assert.match(body, /Start the check/);
   assert.match(body, /Founding declaration: published on 31 December 2026/);
   assert.doesNotMatch(body, /https:\/\/doi\.org/);
