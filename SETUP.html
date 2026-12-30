@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Parents’ Health Day | Connect the live site</title>
+<style>
+  *{box-sizing:border-box}
+  body{background:#f7f8ef;color:#113e36;font:1.1rem/1.55 system-ui,sans-serif;margin:0}
+  main{max-width:54rem;margin:auto;padding:2.5rem clamp(1rem,4vw,3rem);overflow-wrap:anywhere}
+  h1,h2{line-height:1.13;letter-spacing:-.04em;text-wrap:balance}
+  h1{font-size:clamp(2.3rem,5vw,3.4rem);margin:.5rem 0 1rem}
+  h2{font-size:1.65rem;margin:0}
+  section{margin:1.6rem 0;background:white;padding:clamp(1.15rem,3vw,2rem);border:1px solid #d1dbcf;border-radius:1.25rem}
+  .label{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.87rem}
+  a{color:#105345;text-underline-offset:.2em;font-weight:660}
+  strong,dt{font-weight:680}
+  textarea{display:block;width:100%;padding:1rem;background:#fbfcf8;color:#1c4139;border:1px solid #9bb5a6;border-radius:.75rem;margin-top:1rem;font:1rem/1.5 monospace}
+  button{border:0;border-radius:5rem;background:#105345;color:#fff;font:inherit;font-weight:650;padding:.8rem 1.3rem;cursor:pointer}
+  code,dt{font-family:ui-monospace,monospace;font-size:.96em}
+  dt{margin-top:1rem}dd{margin:0}
+  #feedback{display:inline-block;margin:.45rem;font-size:1rem}
+  :focus-visible{outline:3px solid #a34524;outline-offset:3px}
+  section>:last-child{margin-bottom:0}
+</style>
+<main>
+<p class="label">World Parents’ Health Day</p>
+<h1>Connect the live site</h1>
+<p>The homepage, printable sheets and ten-minute check work on their own. Complete these steps once to enable the world count, group posts and private admin page.</p>
+<p><strong>Keep your password, project ID and service key private.</strong> Enter them only in Vercel. This file never asks you for them.</p>
+<section>
+<h2>1. Create the tables in Postbase</h2>
+<p>Open <a href="https://db.clinoble.com/" target="_blank" rel="noreferrer">Postbase</a>, choose <strong>Open Dashboard</strong> and select a project just for this site. If needed, create one called <strong>worldparentshealthday</strong>. Keep its keys private. Do not use it for another app that exposes a project key.</p>
+<p>Open that project’s <strong>SQL Editor</strong>. In a new query, paste all the SQL from this one box. Press <strong>Run</strong>. It creates four tables and a totals view. Running it again keeps existing entries and settings.</p>
+<button type="button" id="copy">Copy all SQL</button>
+<span role="status" id="feedback"></span>
+<textarea id="sql" readonly rows="12" aria-label="SQL to paste into the Postbase SQL Editor" spellcheck="false">CREATE TABLE IF NOT EXISTS wphd_settings (
+  id integer PRIMARY KEY CHECK (id = 1),
+  zenodo_live boolean NOT NULL DEFAULT false
+);
+INSERT INTO wphd_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS wphd_counts (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  campaign integer NOT NULL CHECK (campaign &gt;= 2026),
+  country text NOT NULL CHECK (country ~ '^[A-Z]{2}$'),
+  kind text NOT NULL CHECK (kind IN ('visit', 'done')),
+  relationship text CHECK (relationship IN
+    ('mother','father','grandparent','another relative','neighbour','someone else')),
+  visitor_code text NOT NULL,
+  recorded_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (campaign, kind, visitor_code)
+);
+CREATE INDEX IF NOT EXISTS wphd_count_time ON wphd_counts (recorded_at DESC, id);
+
+CREATE OR REPLACE VIEW wphd_totals AS
+SELECT campaign, country,
+       count(*) FILTER (WHERE kind = 'visit')::integer AS visits,
+       count(*) FILTER (WHERE kind = 'done')::integer AS completed
+FROM wphd_counts GROUP BY campaign, country;
+
+CREATE TABLE IF NOT EXISTS wphd_limits (
+  bucket text NOT NULL,
+  slot integer NOT NULL CHECK (slot &gt; 0),
+  expires_at timestamptz NOT NULL,
+  PRIMARY KEY (bucket, slot)
+);
+CREATE INDEX IF NOT EXISTS wphd_expiry ON wphd_limits (expires_at);
+
+CREATE TABLE IF NOT EXISTS wphd_groups (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  campaign integer NOT NULL CHECK (campaign &gt;= 2026),
+  group_name varchar(120) NOT NULL,
+  group_type text NOT NULL CHECK (group_type IN
+    ('college','school','clinic','hospital','workplace','local group')),
+  town varchar(80) NOT NULL,
+  country text NOT NULL CHECK (country ~ '^[A-Z]{2}$'),
+  activity varchar(300) NOT NULL,
+  participants integer NOT NULL CHECK (participants &gt; 0),
+  permission boolean NOT NULL CHECK (permission),
+  status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','hidden')),
+  submitted_at timestamptz NOT NULL DEFAULT now(),
+  submission_code text NOT NULL UNIQUE
+);
+CREATE INDEX IF NOT EXISTS wphd_group_review ON wphd_groups (status, submitted_at DESC, id);
+</textarea>
+<p>In the same project, open <strong>API Keys</strong>. Keep that screen open for step 2.</p>
+</section>
+<section>
+<h2>2. Save three settings in Vercel</h2>
+<p>Open <a href="https://vercel.com/jaideeprao22s-projects/worldparentshealthday/settings/environment-variables" target="_blank" rel="noreferrer">the project’s Environment Variables</a>. You can also open <strong>worldparentshealthday → Settings → Environment Variables</strong>. For each name below, add a variable for <strong>Production</strong>, enter its value and save. Mark secrets as sensitive if offered.</p>
+<dl>
+<dt>ADMIN_PASSWORD</dt><dd>Choose a new, long, unique password you’ll use at <strong>/admin</strong>. Save it in your password manager.</dd>
+<dt>POSTBASE_PROJECT_ID</dt><dd>Copy the project ID from your Postbase project’s API Keys or Settings screen.</dd>
+<dt>POSTBASE_SERVICE_KEY</dt><dd>Copy the <strong>service role key</strong> from that project’s API Keys screen. The anonymous key cannot replace it.</dd>
+</dl>
+<p>You can leave <code>SITE_URL</code> unset. After adding and verifying worldparentshealthday.org under <strong>Domains</strong>, set this variable to <code>https://worldparentshealthday.org</code> and repeat step 3.</p>
+</section>
+<section>
+<h2>3. Apply the settings</h2>
+<p>Open <a href="https://vercel.com/jaideeprao22s-projects/worldparentshealthday/deployments" target="_blank" rel="noreferrer">Deployments</a>. On the latest production deployment, choose <strong>⋯ → Redeploy</strong>. Confirm <strong>Redeploy</strong> and wait for <strong>Ready</strong>.</p>
+<p>Open <a href="https://worldparentshealthday.vercel.app/admin" target="_blank" rel="noreferrer">the private admin page</a> and sign in. Check that you can see the world count and group review controls. Before launch, use <strong>Private preview</strong> there. The public site opens automatically at midnight in India on 31 December 2026.</p>
+<p>Leave <strong>Zenodo record is live</strong> off until the DOI resolves to your published declaration. When it does, turn on the switch and press <strong>Save setting</strong>.</p>
+</section>
+</main>
+<script>
+const sql=document.getElementById('sql');
+document.getElementById('copy').addEventListener('click',async()=>{
+  sql.focus();sql.select();let copied=false;
+  try {await navigator.clipboard.writeText(sql.value);copied=true;}
+  catch {try {copied=document.execCommand('copy');}catch {}}
+  document.getElementById('feedback').textContent=copied?'SQL copied. Paste it in the SQL Editor.':'The SQL is selected. Use Copy on your device.';
+});
+</script>
+</html>

@@ -105,7 +105,7 @@ function countForm(ctx, state) {
       <select id="relationship" name="relationship"><option value="">Prefer not to say</option>
         ${relationships.map(s => `<option value="${s}">${s[0].toUpperCase() + s.slice(1)}</option>`).join('')}
       </select>
-      ${!visit ? `<button class="button primary" name="kind" value="visit" type="submit">${icon('heart')}I checked on the person who raised me</button>` : ''}
+      ${!visit ? `<button class="button primary" name="kind" value="visit" type="submit"${ctx.early ? ' disabled' : ''}>${icon('heart')}I checked on the person who raised me</button>` : ''}
       ${ctx.season.followUp && !done ? `<button class="button ${visit ? 'primary' : 'outline'}" name="kind" value="done" type="submit">${icon('check')}The check is done</button>` : ''}
     </form>` : ''}
     ${!ctx.season.followUp ? '<p class="small">Come back in January to record a completed appointment.</p>' : ''}

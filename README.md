@@ -6,11 +6,11 @@ The first public opening is 31 December 2026 at 00:00 in India, which is 30 Dece
 
 ## Run and verify
 
-Use Node.js 24. The public application has no third-party runtime dependencies.
+Use Node.js 24 and run `npm ci`. The server uses `qrcode-generator` to create printable QR codes locally. No visitor data goes to a QR service.
 
 - `npm start` serves the site on port 3000 using the current time.
 - `node scripts/serve.js --preview` starts a local preview that can show the public pages before launch. It ignores production passwords and database settings. This flag has no effect on Vercel.
-- `npm ci` installs the development tools. Run `npm test` for server checks.
+- Run `npm test` for server checks.
 - Run `npx playwright install chromium` once, then `npm run test:browser`. A system Chromium can be selected by setting `CHROMIUM_PATH`.
 - Run `npm run card` only when the social image needs to be rebuilt.
 
@@ -30,10 +30,16 @@ See [LICENSE](LICENSE) for text attribution and group ownership.
 
 ## World count
 
-Run [database.sql](database.sql) in the SQL Editor for a dedicated project on [Postbase](https://db.clinoble.com/). In Vercel, add `POSTBASE_PROJECT_ID` and `POSTBASE_SERVICE_KEY` to Production from that project's API Keys screen. Use the service key. Do not publish the anonymous key. Redeploy after editing environment settings.
+See [the setup guide](SETUP.html) for the steps. Run [database.sql](database.sql) in the SQL Editor for a dedicated project on [Postbase](https://db.clinoble.com/). In Vercel, add `POSTBASE_PROJECT_ID` and `POSTBASE_SERVICE_KEY` to Production from that project's API Keys screen. Use the service key. Do not publish the anonymous key. Redeploy after editing environment settings.
 
 The server calls the Postbase query API directly. It never passes an arbitrary query from a browser to the database. A database uniqueness constraint prevents a browser from adding the same action twice per campaign. A visitor can still use another browser or clear their cookies. Totals are self-reported.
 
 The period from 31 December through 31 January is one campaign. The January follow-up is counted separately. The declaration link is off until the owner turns it on at `/admin`. Use the CSV download there to export application records without private visitor codes or rate-limit buckets.
 
 The local preview runs the SQL in a temporary, empty PostgreSQL instance. Stopping or restarting the preview discards its records.
+
+## Group posts and checks
+
+The three A4 sheets are at `/join/student`, `/join/clinic` and `/join/workplace`. Use the browser print dialog to save a PDF. Submissions go to a private review queue. Before approving, check that the text describes the group, contains no names of individuals, contact information or personal health details, and is suitable for public display. Hiding a post takes it out of the public listing. Deleting it is permanent.
+
+An HTTP HEAD request to `/ready` reports 204 when a password is configured and all required Postbase tables and the totals view can be read. It returns no data and makes no writes.

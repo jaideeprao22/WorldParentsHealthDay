@@ -108,7 +108,7 @@ export function page(ctx, { name, content, kind = '', js = [], description = lin
   <title>${escape(pageTitle)}</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=2">
+  <link rel="stylesheet" href="/assets/site.css?v=3">
   ${sheet ? `<link rel="stylesheet" href="/assets/${sheet}.css?v=1">` : ''}
   ${noindex ? '<meta name="robots" content="noindex, nofollow, noarchive">' : `
   <link rel="canonical" href="${escape(canonical)}">
@@ -163,7 +163,7 @@ export function loginPage(ctx, configured, error = '') {
 }
 
 export function adminPage(ctx, body = '') {
-  return page(ctx, { name: 'Admin', kind: 'admin', privatePage: true, hideNav: true, content: `
+  return page(ctx, { name: 'Admin', kind: 'admin', privatePage: true, hideNav: true, sheet: 'groups', content: `
     <main class="wrap inner" id="main">
       <div class="spread">${brand}
         <form action="/admin/logout" method="post"><button type="submit" class="button outline">Sign out</button></form>

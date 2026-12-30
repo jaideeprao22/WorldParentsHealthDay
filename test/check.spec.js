@@ -132,7 +132,7 @@ test('mobile navigation can close and share card is portable', async ({ page }) 
 });
 
 test('content reflows on small phones and with 200% text', async ({ page }) => {
-  for (const path of ['/', '/check', '/privacy']) {
+  for (const path of ['/', '/check', '/privacy', '/count', '/join', '/join/clinic', '/join/student']) {
     for (const [width, scale] of [[320,1],[390,1],[768,1],[640,2],[1024,2],[1366,1]]) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
@@ -140,5 +140,14 @@ test('content reflows on small phones and with 200% text', async ({ page }) => {
       await page.evaluate(() => document.fonts.ready);
       await noOverflow(page);
     }
+  }
+});
+
+test('each group sheet is accessible and prints on one A4 page', async ({ page }, info) => {
+  for (const kind of ['student', 'clinic', 'workplace']) {
+    await page.goto('/join/' + kind);
+    await page.evaluate(() => document.fonts.ready);
+    await accessible(page);
+    await oneSheet(page, info, kind);
   }
 });

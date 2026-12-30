@@ -541,3 +541,16 @@ input[type=checkbox] { width: 1.45rem; height: 1.45rem; min-height: 0; margin: .
 .remove summary .icon { color: var(--red); }
 .remove[open] { background: #fff6f2; padding: .6rem 1rem; border-radius: 1rem; }
 .remove label { font-size: 1rem; min-height: 0; }
+
+.group-invite { display: grid; grid-template-columns: 1fr .85fr; gap: 8%; align-items: center; }
+.group-invite p:not(.kicker) { margin: 1.25rem 0 1.65rem; max-width: 42ch; }
+.compact-materials { border-top: 1px solid var(--rule); }
+.compact-materials a {
+  display: flex; align-items: center; gap: 1rem; padding: 1.55rem .2rem; text-decoration: none;
+  border-bottom: 1px solid var(--rule); font-weight: 600; font-size: clamp(1.12rem,1.7vw,1.35rem); letter-spacing: -.02em;
+}
+.compact-materials a:hover { color: #9a4223; }
+.compact-materials .icon:last-child { margin-left: auto; }
+@container site (max-width: 50rem) {
+  .group-invite { grid-template-columns: 1fr; gap: 2rem; }
+}
