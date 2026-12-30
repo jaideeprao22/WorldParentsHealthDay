@@ -1,5 +1,5 @@
 import { icon } from './icons.js';
-import { page, portrait, founder, line, info, printButton, title } from './layout.js';
+import { page, portrait, founder, line, info, printButton, sheetBrand } from './layout.js';
 import { questions, refs, sourceList, urgent } from './health.js';
 
 const steps = [
@@ -94,7 +94,7 @@ export function home(ctx, { totals = '', groups = '', live = false } = {}) {
 
 export function checklist(ctx) {
   return `<article class="sheet checklist">
-    <div class="sheet-brand"><img src="/assets/mark.svg" alt="" width="42" height="39"><strong>${title}</strong><span>31 December</span></div>
+    ${sheetBrand()}
     <h2>The ten-minute check</h2>
     <p>Ask if they would like to talk. Let them choose what to do. ${info}</p>
     ${urgent({print:true})}

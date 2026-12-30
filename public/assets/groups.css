@@ -86,7 +86,7 @@
 .poster-steps b { display: grid; place-items: center; border: 1px solid var(--pine); border-radius: 50%; width: 2.2em; height: 2.2em; flex: none; }
 .poster-bottom { display: flex; align-items: center; gap: 1.25rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
 .poster-bottom strong { font-size: 1.32rem; line-height: 1.2; }
-.qr,.qr svg { display: block; width: 8.1rem; flex-shrink: 0; }
+.qr,.qr svg { display: block; width: 8.1rem; max-width: 100%; flex-shrink: 0; }
 @container site (max-width: 41rem) {
   .sheet-toolbar h1 { order: 1; width: 100%; }
   .sheet-brand { font-size: 1.05rem; }
@@ -95,6 +95,14 @@
   .poster-image { display: flex; flex-direction: column; }
   .poster-image img { aspect-ratio: 1.55; }
   .poster-bottom { flex-direction: column; align-items: start; }
+}
+@container site (max-width: 19.6rem) {
+  .material .step-symbol,.material > .icon { display: none; }
+  .material strong { text-decoration: underline; text-underline-offset: .2em; }
+  .join-layout { grid-template-columns: minmax(0,1fr); }
+  .sheet,.review-item,.post-list article,.sheet.checklist .urgent { padding: .7rem 3vw; }
+  .sheet.checklist li:has(.box),.poster-steps li { flex-direction: column; align-items: start; gap: .5rem; }
+  .poster-bottom > div { max-width: 100%; }
 }
 @media print {
   .sheet-page .wrap { width: 100%; margin: 0; }

@@ -18,6 +18,10 @@ export const brand = `<a class="brand" href="/" aria-label="${title} home">
   <img width="48" height="45" src="/assets/mark.svg" alt="">
   <span>World Parents’<br>Health Day</span></a>`;
 
+export function sheetBrand() {
+  return `<div class="sheet-brand"><img src="/assets/mark.svg" alt="" width="42" height="39"><strong>${title}</strong><span>31 December</span></div>`;
+}
+
 export function portrait() {
   return `<picture class="portrait"><source media="(max-width: 700px)" srcset="/assets/parents-small.webp">
     <img src="/assets/parents.webp" fetchpriority="high" alt="An older couple leaning close and laughing together in a sunlit garden" width="1536" height="1024"></picture>`;
@@ -108,8 +112,8 @@ export function page(ctx, { name, content, kind = '', js = [], description = lin
   <title>${escape(pageTitle)}</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=3">
-  ${sheet ? `<link rel="stylesheet" href="/assets/${sheet}.css?v=1">` : ''}
+  <link rel="stylesheet" href="/assets/site.css?v=4">
+  ${sheet ? `<link rel="stylesheet" href="/assets/${sheet}.css?v=2">` : ''}
   ${noindex ? '<meta name="robots" content="noindex, nofollow, noarchive">' : `
   <link rel="canonical" href="${escape(canonical)}">
   <meta name="description" content="${escape(description)}">

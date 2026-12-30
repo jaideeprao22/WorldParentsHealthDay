@@ -11,7 +11,8 @@ Use Node.js 24 and run `npm ci`. The server uses `qrcode-generator` to create pr
 - `npm start` serves the site on port 3000 using the current time.
 - `node scripts/serve.js --preview` starts a local preview that can show the public pages before launch. It ignores production passwords and database settings. This flag has no effect on Vercel.
 - Run `npm test` for server checks.
-- Run `npx playwright install chromium` once, then `npm run test:browser`. A system Chromium can be selected by setting `CHROMIUM_PATH`.
+- Browser tests use OpenSSL to keep a temporary HTTPS certificate in memory. Run `npx playwright install chromium` once, then `npm run test:browser`. A system Chromium can be selected by setting `CHROMIUM_PATH`.
+- For all three engines, leave `CHROMIUM_PATH` unset, run `npx playwright install chromium firefox webkit`, then `npm run test:browser -- --browser=all`. Chromium also creates PDFs and checks the page counts.
 - Run `npm run card` only when the social image needs to be rebuilt.
 
 ## Hosting

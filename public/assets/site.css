@@ -426,17 +426,40 @@ input[type=checkbox] { width: 1.45rem; height: 1.45rem; min-height: 0; margin: .
   .check .urgent-trigger { max-width: 10rem; }
 }
 @container site (max-width: 19.6rem) {
-  .navbar .brand { flex-basis: 100%; }
-  .navbar .share-trigger { margin-left: 0; }
+  /* A narrow viewport with enlarged type needs room for words, even inside cards. */
+  .wrap { --edge: 4.5vw; }
+  .navbar .brand span,.check-top .brand span { display: none; }
+  .navbar .brand img,.check-top .brand img { width: min(22vw,2.6rem); }
+  .navbar .menu-control,.navbar .share-trigger { width: min(24vw,2.75rem); height: min(24vw,2.75rem); min-height: 44px; }
+  .navbar .share-trigger { margin-left: auto; }
+  .navbar.open nav { padding-inline: 4vw; }
+  .brand { max-width: 100%; }
+  .brand img { width: min(22vw,2.6rem); }
+  .hero h1,.launch .hero h1 { font-size: min(2.7rem,17.8vw); }
+  .hero .eyebrow { letter-spacing: .06em; }
+  .steps li { flex-direction: column; }
+  .drawn-heart,.topic-number,.privacy-note .icon,.compact-materials .icon:first-child { display: none; }
+  .topic-body { padding-inline: 0; }
+  .button:not(.share-trigger),.open-date { padding-inline: 3.5vw; max-width: 100%; border-radius: .8rem; }
+  .button:not(.share-trigger) .icon,.open-date .icon { display: none; }
+  input,select,textarea { padding-inline: 3vw; min-width: 0; }
+  .login-panel { padding-inline: 4vw; width: 94vw; }
+  .check dialog, dialog { width: 96vw; max-width: 96vw; padding: 4vw; border-radius: .7rem; }
+  .dialog-top { flex-wrap: wrap-reverse; gap: .5rem; }
+  .dialog-top .round { margin-left: auto; }
+  .dialog-top h2 { width: 100%; }
+  .urgent,.safety .urgent { padding: 4vw; border-radius: .7rem; }
+  .urgent h2 { display: block; }
+  .urgent ul { padding-inline-start: .9em; }
+  .compact-materials a,summary { gap: .45rem; }
+  .question-area,.about { grid-template-columns: minmax(0,1fr); }
   .hero .quick-facts { position: static; background: white; margin-top: 1.5rem; flex-wrap: wrap; }
   .quick-facts > div { min-width: 6rem; border: none !important; margin-block: .4rem; }
   .hero .hero-inner { display: block; }
   .hero .portrait { height: 90vw; }
   .check .check-top { position: static; }
   .check .answers { grid-template-columns: 1fr; }
-  .urgent { padding: 1rem; }
-  .check .urgent h2 { display: block; }
-  .check .urgent .icon { margin-right: .5rem; }
+  .urgent .icon { margin-right: .5rem; }
   .tagline br { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -553,4 +576,12 @@ input[type=checkbox] { width: 1.45rem; height: 1.45rem; min-height: 0; margin: .
 .compact-materials .icon:last-child { margin-left: auto; }
 @container site (max-width: 50rem) {
   .group-invite { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@container site (max-width: 19.6rem) {
+  .count-grid,.group-invite { grid-template-columns: minmax(0,1fr); }
+  .tally,.form-panel,.error,.success { padding: .8rem 4vw; border-radius: .7rem; }
+  .numbers > div { gap: .5rem; flex-wrap: wrap; }
+  .tick { gap: .4rem; }
+  .remove[open] { padding-inline: 2vw; }
 }

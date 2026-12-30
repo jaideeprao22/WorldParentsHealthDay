@@ -7,12 +7,16 @@
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     find('.navbar').classList.toggle('open', open);
+    // The links precede the menu button in the desktop reading order.
+    if (open) find('#nav a').focus({ preventScroll: true });
   }
   on('.menu-control', 'click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
   on('#nav a', 'click', () => setMenu(false));
-  document.addEventListener('click', event => {
-    if (menu && !event.target.closest('.navbar')) setMenu(false);
-  });
+  function closeOutside(event) {
+    if (menu?.getAttribute('aria-expanded') === 'true' && !event.target.closest('.navbar')) setMenu(false);
+  }
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
       setMenu(false);

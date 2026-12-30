@@ -12,12 +12,24 @@ const accessible = async page => {
   expect(violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
 };
 const oneSheet = async (page, info, name) => {
+  // Playwright's PDF engine is Chromium-only. Check the print layout in the
+  // other engines too, including the tables built at print time.
+  if (page.context().browser().browserType().name() !== 'chromium') {
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    await page.emulateMedia({ media: 'print' });
+    const selector = name === 'medicine-list' ? '.meds-paper' : name.endsWith('summary') ? '.summary-paper' : '.sheet';
+    await expect(page.locator(selector)).toBeVisible();
+    await expect(page.locator('.nav-shell')).not.toBeVisible();
+    if (selector !== '.sheet') await expect(page.locator(selector + ' tbody tr').first()).toBeVisible();
+    await page.emulateMedia({ media: 'screen' });
+    return;
+  }
   const data = await page.pdf({ format: 'A4', preferCSSPageSize: true, path: info.outputPath(name + '.pdf') });
   expect(data.toString('latin1').match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
 };
 
-test('eight questions, notes, medicines, edit, sharing consent, calendar and clearing work offline', async ({ page, context }, info) => {
-  await context.grantPermissions(['clipboard-read','clipboard-write']);
+test('eight questions, notes, medicines, edit, sharing consent, calendar and clearing work offline', async ({ page, context, browserName }, info) => {
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.setViewportSize({ width: 390, height: 844 });
   const requests = [];
   const errors = [];
@@ -75,10 +87,18 @@ test('eight questions, notes, medicines, edit, sharing consent, calendar and cle
   await expect(page.locator('#consent')).toContainText('private health details');
   await page.locator('#consent [data-close]').last().click();
   await page.locator('#copy').click();
-  await expect(page.locator('#summary-status')).toContainText('copied');
-  const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toContain(sentinel);
-  expect(copied).toContain('Test medicine');
+  if (browserName === 'chromium') {
+    await expect(page.locator('#summary-status')).toContainText('copied');
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied).toContain(sentinel);
+    expect(copied).toContain('Test medicine');
+  } else {
+    await expect(page.locator('#summary-status').filter({ hasText: 'copied' }).or(page.locator('#manual-copy[open]'))).toBeVisible();
+    if (await page.locator('#manual-copy').isVisible()) {
+      expect(await page.locator('#manual-text').inputValue()).toContain(sentinel);
+      await page.keyboard.press('Escape');
+    }
+  }
   await noOverflow(page);
   await page.locator('[data-dialog=erase]').click();
   await page.locator('#confirm-erase').click();
@@ -117,10 +137,13 @@ test('home, emergency screen and questions work with keyboard and assistive tech
 test('mobile navigation can close and share card is portable', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  await page.locator('.menu-control').click();
+  await page.locator('.menu-control').focus();
+  await page.keyboard.press('Enter');
   await expect(page.locator('#nav')).toBeVisible();
+  await expect(page.locator('#nav a').first()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.locator('#nav')).toBeHidden();
+  await expect(page.locator('.menu-control')).toBeFocused();
   await page.locator('.share-trigger').click();
   await expect(page.locator('#share-day')).toBeVisible();
   await expect(page.locator('#share-day .networks a')).toHaveCount(3);
@@ -133,7 +156,7 @@ test('mobile navigation can close and share card is portable', async ({ page }) 
 
 test('content reflows on small phones and with 200% text', async ({ page }) => {
   for (const path of ['/', '/check', '/privacy', '/count', '/join', '/join/clinic', '/join/student']) {
-    for (const [width, scale] of [[320,1],[390,1],[768,1],[640,2],[1024,2],[1366,1]]) {
+    for (const [width, scale] of [[320,1],[390,1],[768,1],[320,2],[390,2],[640,2],[1024,2],[1366,1]]) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
       await page.evaluate(factor => { document.documentElement.style.fontSize = factor * 100 + '%'; }, scale);
@@ -150,4 +173,43 @@ test('each group sheet is accessible and prints on one A4 page', async ({ page }
     await accessible(page);
     await oneSheet(page, info, kind);
   }
+});
+
+test('private sharing requires confirmation and clears on reload', async ({ page }) => {
+  await page.addInitScript(() => {
+    // Intercept the share sheet entirely. No application or recipient is contacted.
+    window.shareCalls = [];
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: async ({ text }) => { window.shareCalls.push(text); },
+    });
+  });
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/check');
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  const requests = [];
+  const record = request => requests.push(request.url());
+  page.on('request', record);
+  await page.locator('#begin').click();
+  await page.locator('#notes-0').fill('Only after permission');
+  for (let i = 0; i < 8; i++) {
+    await noOverflow(page);
+    await page.locator('[data-answer=skip]').click();
+  }
+  await noOverflow(page);
+  const share = page.locator('[data-dialog=consent]');
+  await share.click();
+  await expect(page.locator('#consent')).toContainText('private health details');
+  await noOverflow(page);
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  expect(await page.evaluate(() => window.shareCalls)).toEqual([]);
+  await share.click();
+  await page.locator('#confirm-share').click();
+  await expect(page.locator('#consent')).not.toBeVisible();
+  expect(await page.evaluate(() => window.shareCalls)).toEqual([expect.stringContaining('Only after permission')]);
+  expect(requests).toEqual([]);
+  page.off('request', record);
+  await page.reload();
+  await expect(page.locator('#before')).toBeVisible();
+  await expect(page.locator('#notes-0')).toHaveValue('');
 });

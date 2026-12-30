@@ -1,7 +1,7 @@
 import qrcode from 'qrcode-generator';
 import { checklist } from './home.js';
 import { icon } from './icons.js';
-import { escape, founder, info, line, page, printButton, title } from './layout.js';
+import { escape, founder, info, line, page, printButton, sheetBrand } from './layout.js';
 
 const sheets = {
   student: {
@@ -63,7 +63,7 @@ function poster(ctx, kind) {
   qr.addData(check);
   qr.make();
   return `<article class="sheet poster">
-    <div class="sheet-brand"><img src="/assets/mark.svg" alt="" width="46" height="44"><strong>${title}</strong><span>31 December</span></div>
+    ${sheetBrand()}
     <div class="poster-image">
       <img src="/assets/parents-small.webp" width="900" height="600" alt="An older couple laughing together">
       <h2>${line}</h2>

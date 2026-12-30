@@ -101,6 +101,25 @@ progress::-webkit-progress-value { background: var(--pine); border-radius: 1rem;
 @media screen and (min-height: 30.01rem) {
   html:has(.check) { scroll-padding-top: 6rem; }
 }
+@media screen and (min-width: 40rem) {
+  @container site (max-width: 29rem) {
+    .check-top .brand span { display: none; }
+    .check-top { min-height: 0; padding-block: .4rem; }
+  }
+}
+@container site (max-width: 19.6rem) {
+  .check-top { flex-wrap: nowrap; gap: .3rem; }
+  .urgent-trigger { min-width: 0; flex: 1; padding-inline: 2vw; }
+  .check-notice p .icon,.urgent-trigger .icon { display: none; }
+  .check-main { width: 94vw; }
+  .check-notice { margin-inline: 2vw; }
+  .check-notice .text-button { margin-inline: 0; }
+  .check-screen,.check .urgent,.check dialog .urgent,.med-row,.plan { padding: .8rem 3vw; border-radius: .7rem; }
+  .check dialog { width: 96vw; padding: 4vw; }
+  .progress-label,#review > div { flex-direction: column; align-items: start; gap: .25rem; }
+  #review .text-button { padding: 0; }
+  .due-list li { padding-inline: 2vw; }
+}
 @media print {
   .check .check-top,.check .check-notice,.check #medicines,.check #summary,.check .actions,.check .answers,
   .check .progress-label,.check progress,.check button,.check .print-only { display: none !important; }
@@ -118,7 +137,9 @@ progress::-webkit-progress-value { background: var(--pine); border-radius: 1rem;
   .summary-paper.compact p { font-size: 10pt; margin-bottom: 4pt; }
   .summary-paper.compact table { margin-block: 8pt; }
   .summary-paper th:nth-child(2) { width: 19%; }
-  .meds-paper td { height: 30pt; }
+  .meds-paper td { height: 42pt; }
+  .meds-paper th:first-child,.meds-paper th:last-child { width: 29%; }
+  .med-credit { font-size: 9.5pt; margin-top: 16pt; }
   .doctor-space { break-inside: avoid; margin-top: 18pt; }
   .doctor-space div { height: 27pt; border-bottom: .55pt solid #777; }
 }

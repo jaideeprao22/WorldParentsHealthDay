@@ -1,5 +1,5 @@
 import { icon } from './icons.js';
-import { brand, dialog, page, info, title } from './layout.js';
+import { brand, dialog, page, info, title, sheetBrand, founder } from './layout.js';
 import { questions, urgent } from './health.js';
 
 export function check(ctx) {
@@ -35,7 +35,7 @@ export function check(ctx) {
       ${questions.map(({ topic, ask, advice }, i) => `
         <article class="question" data-index="${i}" hidden>
           <p class="kicker">${topic}</p>
-          <h1 tabindex="-1">${ask}</h1>
+          <h1 tabindex="-1" aria-describedby="position">${ask}</h1>
           <p class="advice">${advice}</p>
           ${i === 5 ? `<button type="button" data-medicines class="button outline">${icon('pill')}Open medicine list</button>` : ''}
           <label for="notes-${i}">Notes <span>(optional)</span></label>
@@ -120,10 +120,11 @@ export function check(ctx) {
     <p>${info}</p>
   </section>
   <section class="print-only meds-paper">
-    <p>${title}</p><h1>Medicine list</h1>
+    ${sheetBrand()}<h1>Medicine list</h1>
     <p>Take this list to every visit. <strong>Never stop a prescribed medicine without asking the doctor.</strong></p>
     <table><thead><tr>${fields.map(f => `<th scope="col">${f}</th>`).join('')}</tr></thead><tbody id="print-rows"></tbody></table>
-    <div class="doctor-space"><h2>Doctor’s notes</h2><div></div><div></div><div></div><div></div></div>
+    <div class="doctor-space"><h2>Doctor’s notes</h2><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <p class="med-credit">${info} <br>Page text © ${founder} · CC BY 4.0</p>
   </section>`;
   return page(ctx, { name: 'The ten-minute check', kind: 'check', content, js: ['check'], sheet: 'check', hideNav: true, description: 'Eight questions to ask together. Your answers stay on your device.' });
 }
