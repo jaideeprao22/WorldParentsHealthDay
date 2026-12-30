@@ -1,4 +1,7 @@
 const drawings = {
+  replay: '<path d="M3 11a9 9 0 1 1 2.35 7.05M3 4.7V11h6.3"/>',
+  pause: '<path d="M8 5v14M16 5v14" stroke-width="3.25"/>',
+  play: '<path d="M6 4.7v14.6L19 12z" fill="currentColor" stroke-width="1.6"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/>',
   time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   list: '<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1.3" fill="var(--paper,white)"/><path d="M9 11h6m-6 4h4"/>',

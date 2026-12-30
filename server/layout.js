@@ -22,9 +22,45 @@ export function sheetBrand() {
   return `<div class="sheet-brand"><img src="/assets/mark.svg" alt="" width="42" height="39"><strong>${title}</strong><span>31 December</span></div>`;
 }
 
+export const heroWords = '<span>World</span> <span>Parents’</span><br><span>Health</span> <span>Day</span>';
+
+// Each wing is hinged along its inside edge. Mirror the same drawing on the right.
+const wing = `<svg class="wing" viewBox="0 0 32 54" fill="none">
+  <path d="M31 24C27 16 9-1 3 3s0 24 8 27C4 41 12 53 20 50c9-3 11-16 11-26Z" fill="#4c352b"/>
+  <path d="M29 25C22 16 11 8 6 9c-2 7 3 16 8 18 5 1 11 0 15-2Z" fill="#f7944e"/>
+  <path d="M29 28c-13 0-20 5-15 13 7 11 15-4 15-13Z" fill="#ffbb53"/>
+  <path d="M29 25 10 15M29 25 11 23m18 5L15 38m14-10-8 14" stroke="#87472b" stroke-width="1.1"/>
+  <path d="M5 6h.3M9 6h.3M4 12h.3M4.8 17h.3m8.5 27h.3M18 47h.3M23 45h.3" stroke="#fff6d4" stroke-width="2.4" stroke-linecap="round"/>
+</svg>`;
+
 export function portrait() {
-  return `<picture class="portrait"><source media="(max-width: 700px)" srcset="/assets/parents-small.webp">
-    <img src="/assets/parents.webp" fetchpriority="high" alt="An older couple leaning close and laughing together in a sunlit garden" width="1536" height="1024"></picture>`;
+  return `<div class="portrait">
+    <picture>
+      <source media="(max-width: 700px)" srcset="/assets/parents-small.webp">
+      <img src="/assets/parents.webp" fetchpriority="high" alt="An older couple leaning close and laughing together in a sunlit garden" width="1536" height="1024">
+    </picture>
+    <svg class="portrait-outline" aria-hidden="true" width="100%" height="100%">
+      <path pathLength="1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+    </svg>
+    <div class="garden" aria-hidden="true">
+      <span class="light"></span><span class="light"></span><span class="light"></span>
+      <span class="light"></span><span class="light"></span><span class="light"></span>
+      <div class="flight"><div class="butterfly">
+        ${wing}${wing}
+        <svg class="body" viewBox="0 0 64 54" fill="#382919">
+          <ellipse cx="32" cy="30" rx="2.3" ry="12"/><circle cx="32" cy="19" r="2.3"/>
+          <path d="M32 19q-1-9-6-11m6 11q1-9 6-11" fill="none" stroke="#382919" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div></div>
+    </div>
+  </div>`;
+}
+
+export function motionControls(compact = false) {
+  return `<div class="motion-controls" hidden role="group" aria-label="Animation controls">
+    <button type="button" data-replay title="Replay intro" aria-label="Replay intro">${icon('replay')}${compact ? '' : '<span>Replay intro</span>'}</button>
+    <button type="button" data-motion title="Pause motion" aria-label="Pause motion">${icon('pause')}${icon('play')}</button>
+  </div>`;
 }
 
 export function printButton(text = 'Print the list', classes = 'button outline') {
@@ -112,7 +148,7 @@ export function page(ctx, { name, content, kind = '', js = [], description = lin
   <title>${escape(pageTitle)}</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=4">
+  <link rel="stylesheet" href="/assets/site.css?v=5">
   ${sheet ? `<link rel="stylesheet" href="/assets/${sheet}.css?v=2">` : ''}
   ${noindex ? '<meta name="robots" content="noindex, nofollow, noarchive">' : `
   <link rel="canonical" href="${escape(canonical)}">
@@ -140,12 +176,15 @@ export function page(ctx, { name, content, kind = '', js = [], description = lin
 }
 
 export function launchPage(ctx, wait) {
-  return page(ctx, { bare: true, kind: 'launch', privatePage: true, js: ['launch'], content: `
+  return page(ctx, { bare: true, kind: 'launch', privatePage: true, sheet: 'motion', js: ['motion', 'launch'], content: `
     <main class="hero" data-wait="${wait}">
       ${portrait()}
       <div class="wrap launch-text">
-        <img class="launch-mark" width="72" height="67" src="/assets/mark.svg" alt="">
-        <h1>World Parents’<br>Health Day</h1>
+        <div class="launch-top">
+          <img class="launch-mark" width="72" height="67" src="/assets/mark.svg" alt="">
+          ${motionControls(true)}
+        </div>
+        <h1 aria-label="${title}">${heroWords}</h1>
         <p class="founder">Founded by ${founder}</p>
         <p class="open-date">${icon('calendar')}Opens on 31 December 2026</p>
       </div>

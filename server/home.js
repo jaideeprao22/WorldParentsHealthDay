@@ -1,5 +1,5 @@
 import { icon } from './icons.js';
-import { page, portrait, founder, line, info, printButton, sheetBrand } from './layout.js';
+import { page, portrait, founder, line, info, printButton, sheetBrand, title, heroWords, motionControls } from './layout.js';
 import { questions, refs, sourceList, urgent } from './health.js';
 
 const steps = [
@@ -22,11 +22,14 @@ export function home(ctx, { totals = '', groups = '', live = false } = {}) {
         <div class="wrap hero-inner">
           <div class="hero-copy">
             <p class="eyebrow">${icon('calendar')}<span>31 December <b aria-hidden="true">·</b> Every year</span></p>
-            <h1 id="hero-title">World Parents’<br>Health Day<svg class="drawn-heart" aria-hidden="true" viewBox="0 0 91 85" fill="none"><path d="M37 74C21 57 3 38 7 20 11 1 34 3 41 30 49 9 69 1 78 11 93 28 59 58 33 78M35 75q17-12 29-28" stroke="currentColor" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+            <h1 id="hero-title" aria-label="${title}">${heroWords}<svg class="drawn-heart" aria-hidden="true" viewBox="0 0 91 85" fill="none"><path d="M37 74C21 57 3 38 7 20 11 1 34 3 41 30 49 9 69 1 78 11 93 28 59 58 33 78M35 75q17-12 29-28" stroke="currentColor" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
             <p class="tagline">${line.replace(', ', ', <br>')}</p>
             <div class="actions">${start}${printButton()}</div>
           </div>
-          <a class="how-link" href="#how"><span>${icon('down')}</span>How it works</a>
+          <div class="hero-tools">
+            <a class="how-link" href="#how"><span>${icon('down')}</span>How it works</a>
+            ${motionControls()}
+          </div>
           <div class="quick-facts glass" aria-label="The check at a glance">
             <div>${icon('time')}<span><strong>10</strong> minutes</span></div>
             <div>${icon('chat')}<span><strong>8</strong> questions</span></div>
@@ -89,7 +92,7 @@ export function home(ctx, { totals = '', groups = '', live = false } = {}) {
       </section>
     </main>
     <div class="print-only">${checklist(ctx)}</div>`;
-  return page(ctx, { content, kind: 'home', description: line + ' Ask eight questions in ten minutes and choose a January date for a check that’s due.' });
+  return page(ctx, { content, kind: 'home', sheet: 'motion', js: ['motion'], description: line + ' Ask eight questions in ten minutes and choose a January date for a check that’s due.' });
 }
 
 export function checklist(ctx) {

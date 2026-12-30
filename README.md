@@ -4,6 +4,10 @@ An English-language site for 31 December, founded by Dr. Jaideep Rao M.
 
 The first public opening is 31 December 2026 at 00:00 in India, which is 30 December 2026 at 18:30 UTC. The server checks the clock for each request. No scheduled build is needed.
 
+## Homepage motion
+
+Use the circular arrow at the top right of the opening screen or **Replay intro** under the homepage buttons to watch the portrait reveal again. The adjacent control pauses or resumes the garden animation. With reduced motion turned on, the complete page appears immediately. You can still replay the intro once or start the garden animation separately. The animation uses the local photograph and vector artwork and needs no video download.
+
 ## Run and verify
 
 Use Node.js 24 and run `npm ci`. The server uses `qrcode-generator` to create printable QR codes locally. No visitor data goes to a QR service.

@@ -1,0 +1,75 @@
+/* The photographs stay fixed in the frame. The outline is drawn above the photograph. */
+.portrait { overflow: hidden; }
+.portrait picture,.portrait-outline,.garden { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.portrait-outline { color: #e87b50; opacity: 0; }
+.hero h1 > span { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.drawn-heart path { stroke-dasharray: 295; }
+.garden { overflow: hidden; pointer-events: none; }
+.light { display: block; position: absolute; border-radius: 50%; opacity: 0; background: radial-gradient(circle,#fffde4 5%,#ffedada6 26%,#ffd57d00 70%); }
+.flight { position: absolute; width: 24%; height: 7%; left: 15%; top: 13%; opacity: 0; }
+.butterfly {
+  position: absolute; width: clamp(30px,3.2vw,52px); aspect-ratio: 64 / 54;
+  perspective: 90px; transform-style: preserve-3d;
+}
+.butterfly svg { position: absolute; top: 0; left: 0; width: 100%; }
+.butterfly .wing { width: 50%; transform-origin: 100% 50%; }
+.butterfly .wing + .wing { scale: -1 1; }
+.hero-tools,.motion-controls,.motion-controls button,.launch-top { display: flex; align-items: center; }
+.launch-top { justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.launch-top .motion-controls { position: absolute; top: clamp(1rem,4svh,3rem); right: var(--edge); }
+.hero-tools { position: absolute; left: 0; bottom: 2.95rem; gap: clamp(1.1rem,2.3vw,2.6rem); }
+.motion-controls {
+  color: var(--ink); background: #fffff3db; border: 1px solid #1b514f50;
+  border-radius: 2rem; width: fit-content; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 .15rem .8rem #1a452c08;
+}
+.motion-controls button {
+  padding: 0 .78rem; gap: .45rem; min-height: 44px; min-width: 44px; justify-content: center;
+  font-weight: 630; font-size: .95rem; line-height: 1.2; border-radius: 2rem;
+}
+.motion-controls [data-replay] { padding-inline-start: 1rem; }
+.motion-controls [data-motion] { position: relative; }
+.motion-controls [data-motion]::before { content: ''; height: 1.3rem; width: 1px; position: absolute; left: 0; background: #214e3a48; }
+.motion-controls .icon { width: 1.2rem; height: 1.2rem; }
+[data-motion] .icon:last-child,.motion-controls.paused [data-motion] .icon:first-child { display: none; }
+.motion-controls.paused [data-motion] .icon:last-child { display: inline-block; }
+.launch .motion-controls button { padding: .65rem .76rem; }
+.motion-controls button:hover { background: #fff; color: var(--pine-dark); }
+@media (prefers-reduced-motion: no-preference) {
+  .motion-controls [data-replay] .icon { transition: transform .42s; }
+  .motion-controls [data-replay]:hover .icon { transform: rotate(-42deg); }
+  .start-check .icon { transition: transform .3s; }
+  .start-check:hover .icon { transform: translateX(.24rem); }
+}
+@container site (max-width: 58rem) {
+  .hero-tools { gap: .7rem; }
+  .how-link { font-size: .96rem; gap: .45rem; }
+  .motion-controls [data-replay] { padding-inline-start: .8rem; }
+}
+@container site (max-width: 50rem) {
+  .hero-tools .how-link { display: none; }
+}
+@media (max-width: 64rem) and (max-aspect-ratio: 9/10) {
+  .launch-top .motion-controls { position: static; }
+  .flight { width: 20%; height: 16%; left: 5%; top: 11%; }
+  .hero .hero-inner { flex-direction: column; align-items: stretch; }
+  .hero-tools { position: relative; bottom: auto; margin: .7rem 0 0; z-index: 1; }
+  .hero-tools .motion-controls { background: transparent; border-color: transparent; margin-left: -.82rem; box-shadow: none; }
+}
+@container site (max-width: 46rem) {
+  .launch .hero { display: flex; flex-direction: column; align-items: normal; }
+  .launch-text { order: -1; }
+  .launch-top .motion-controls { position: static; }
+  .flight { width: 20%; height: 16%; left: 5%; top: 11%; }
+  .hero .hero-inner { flex-direction: column; align-items: stretch; }
+  .hero-tools { position: relative; bottom: auto; margin: .7rem 0 0; z-index: 1; }
+  .hero-tools .motion-controls { background: transparent; border-color: transparent; margin-left: -.82rem; box-shadow: none; }
+}
+@container site (max-width: 19.6rem) {
+  .motion-controls button { padding: .5rem .35rem; }
+  .motion-controls { max-width: 100%; }
+  .hero-tools .motion-controls { margin-left: 0; }
+  .motion-controls [data-replay] { padding-inline-start: .25rem; }
+  .launch-top { gap: .5rem; }
+}
+@media print { .hero-tools,.motion-controls,.portrait-outline,.garden { display:none !important; } }
